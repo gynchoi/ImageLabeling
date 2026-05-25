@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Labeling</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <header id="topbar">
+    <div class="topbar-left">
+      <span class="app-title">Image Labeling</span>
+      <div class="topbar-divider"></div>
+      <select id="folder-select">
+        <option value="">— Select Folder —</option>
+      </select>
+    </div>
+    <div class="topbar-right">
+      <button id="btn-manage" disabled>Manage Labels</button>
+      <button id="btn-finish" class="btn-primary" disabled>Export</button>
+    </div>
+  </header>
+
+  <div id="progress-track">
+    <div id="progress-fill"></div>
+  </div>
+
+  <main id="main">
+
+    <section id="image-panel">
+      <div id="image-wrap">
+        <img id="img" alt="" />
+        <div id="empty-state">
+          <div class="empty-icon">⬡</div>
+          <p class="empty-title">No folder selected</p>
+          <p class="empty-sub">Choose a folder from the dropdown above to start labeling.</p>
+        </div>
+      </div>
+      <nav id="nav-bar">
+        <button id="btn-prev" disabled>&#8249;</button>
+        <div class="nav-center">
+          <span id="img-filename">—</span>
+          <span id="counter">—</span>
+        </div>
+        <button id="btn-next" disabled>&#8250;</button>
+        <div class="jump-row">
+          <span class="jump-label">Jump to</span>
+          <input id="jump-input" type="number" min="1" placeholder="No." />
+          <button id="btn-jump" disabled>↵</button>
+        </div>
+      </nav>
+    </section>
+
+    <section id="label-panel">
+      <div class="panel-header">
+        <span class="panel-title">Labels</span>
+        <span id="labeled-stat"></span>
+      </div>
+      <div id="label-btns"></div>
+      <div id="no-labels-state" class="no-labels-state">
+        <p class="no-labels-title">No labels yet</p>
+        <p class="no-labels-sub">Open <strong>Manage Labels</strong> to create your first label.</p>
+      </div>
+      <div id="label-footer">
+        <span id="selection-count"></span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal: Manage Labels -->
+  <div id="modal-manage" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>Manage Labels</h2>
+        <button class="btn-x" data-close="modal-manage">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="add-row">
+          <input id="new-label" type="text" placeholder="New label name..." />
+          <button id="btn-add">Add</button>
+        </div>
+        <div class="section-row">
+          <p class="modal-section-label">Existing labels</p>
+          <button id="btn-reset-labels" class="btn-reset hidden">Reset all</button>
+        </div>
+        <ul id="label-list"></ul>
+        <p id="label-list-empty" class="label-list-empty hidden">No labels created yet.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Label -->
+  <div id="modal-edit" class="modal hidden">
+    <div class="modal-box modal-sm">
+      <div class="modal-head">
+        <h2>Edit Label</h2>
+        <button class="btn-x" data-close="modal-edit">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="field-label">Label name</label>
+        <input id="edit-input" type="text" />
+      </div>
+      <div class="modal-foot">
+        <button id="btn-edit-save" class="btn-primary">Save</button>
+        <button class="btn-secondary" data-close="modal-edit">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Export -->
+  <div id="modal-finish" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>Export Labels</h2>
+        <button class="btn-x" data-close="modal-finish">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="warn-box" class="warn hidden"></div>
+        <button id="btn-goto-first" class="btn-goto hidden">
+          Go to first unlabeled image →
+        </button>
+        <div class="format-group">
+          <p class="field-label">Output format</p>
+          <div class="format-options">
+            <label class="format-option">
+              <input type="radio" name="fmt" value="json" checked />
+              <div class="format-card">
+                <span class="format-name">JSON</span>
+                <span class="format-desc">{"img.jpg": ["dog", "cat"]}</span>
+              </div>
+            </label>
+            <label class="format-option">
+              <input type="radio" name="fmt" value="csv" />
+              <div class="format-card">
+                <span class="format-name">CSV</span>
+                <span class="format-desc">filename, labels (pipe-separated)</span>
+              </div>
+            </label>
+          </div>
+        </div>
+        <div id="export-ok" class="export-ok hidden">
+          <span class="export-ok-title">✓ &nbsp;Export complete</span>
+          <span id="export-ok-path" class="export-ok-path"></span>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button id="btn-export" class="btn-primary">Export</button>
+        <button class="btn-secondary" data-close="modal-finish">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
