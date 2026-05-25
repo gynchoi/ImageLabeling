@@ -2,6 +2,8 @@
 
 A minimal WebUI for local image classification labeling.
 
+![screenshot](./asset/image.png)
+
 ## Stack
 
 - **Backend** FastAPI
